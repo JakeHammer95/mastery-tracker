@@ -1,48 +1,50 @@
-# Standards Mastery Tracker
+# Standards Mastery Tracker 4.0
 
-Standards Mastery Tracker is an educational technology portfolio demo for classroom assessment and instructional planning. Explore how quick ratings, assessment histories and student groups can support a PLC conversation using fictional learners.
+[Open the live demo](https://jakehammer95.github.io/mastery-tracker/)
 
-## Try the demo
+Standards Mastery Tracker is a browser-based portfolio demo for standards-based assessment and instructional planning. Start with a fictional Kansas classroom and move from recorded evidence to a reteach plan.
 
-1. Open the dashboard. Select a grade, subject, domain, focus filter or classroom. The demo starts in Grade 1 mathematics.
-2. Select a matrix cell and type **1** for Needs support, **2** for Progressing or **3** for Meets. Use arrow keys or Enter to move between cells. Press Backspace or Delete to clear the current rating and keep earlier evidence in the history.
-3. Select the cell preview to open the rubric and individual history. Select a column heading for the class-level view of that standard. Select outside the detail dialog or press Escape to close it.
-4. Use **Assessment entry** to stage multiple ratings and save them as a batch. An older assessment can be recorded without changing a more recent rating.
-5. Use **Focus & priorities**, **PLC groups**, **MTSS review** and **Student roster** to plan follow-up. MTSS flags are prompts for team review.
-6. Use **Data & backups** to download or restore a JSON backup, export a CSV snapshot, restore the demo or start with a blank fictional roster.
+## Try it
 
-## Standards and scoring
+1. **Home** shows a snapshot for the selected class and standard. Select a bar under **Standard Mastery Trends** to inspect a recently assessed standard. **Needs Attention** lists learners currently rated Beginning or Developing.
+2. **Assess** walks you through choosing a class, choosing a subject and standard, and entering ratings. Click a rating and type **1** for Beginning, **2** for Developing, or **3** for Proficient. Arrow keys or Enter move between rows. Backspace or Delete clears the current rating and keeps earlier evidence. The rating preview links to details, the rubric, and student history. Alt+Enter opens the same details.
+3. **Instructional Groups** suggests placements from the latest ratings. Rename groups and adjust learners’ placements before saving. **Create Reteach Group** on Home drafts a single group with the flagged learners. Plans are stored per class and standard and can be edited later.
+4. **Progress** shows a class’s results by evidence date and links to individual student histories. **Standards** opens the full scope controls and standard-level details. **Reports** shows evidence coverage and exports the current selection.
+5. **Advanced Tools** contains the original mastery matrix, batch assessment, focus and priorities, PLC groups, MTSS review, and data and backup tools. **Take the guided tour** on Home provides an optional introduction.
 
-The Kansas K–12 index contains standard codes, strands and page references for mathematics, reading, writing, and speaking and listening. Open official wording on the corresponding [mathematics source](https://ksde.gov/student-success/resources-by-subject-area/mathematics/mathematics-standards) or [ELA source](https://ksde.gov/student-success/resources-by-subject-area/english-language-arts/english-language-arts-standards). Selected standards also have original sample practice prompts. Math focus labels map [KSDE’s 2018 cluster guidance](https://community.ksde.gov/math/KansasMathStandardsDocuments/GradeLevelFOCUSDocuments.aspx) to the index. The demonstration rubric is independent of KSDE, and this project is independently developed.
+The assessment summary updates after each rating. **Resume assessment** restores the last selected class and standard in the current browser.
 
-The dashboard uses the latest dated evidence for each student-target pair. Same-day entries are resolved in save order. The mastery percentage divides the count rated **Meets** by the count with a current rating. Evidence coverage divides the count with a current rating by the total possible student-target pairs in the selected scope.
+## Scoring and standards
 
-## Data handling
+The latest dated record determines the current rating. Same-day records use save order. Clearing records a reset while preserving earlier evidence. Each class snapshot counts students for one standard, with unassessed students shown separately. Each trend bar divides the number rated Proficient by the number with a current rating. The progress timeline takes up to 12 evidence dates for the selected standard.
 
-Use fictional learners and sample assessment notes. The application has no accounts, analytics or shared database. The roster, notes and scores are stored in the current browser. JSON backups include the full local workspace. CSV exports contain the current snapshot for the selected grade, classroom and standards filters. Clearing browser storage or moving to a different browser can remove access to local changes, so export a JSON backup before moving the workspace.
+The Kansas K–12 index contains standard codes, strands, and page references across math, reading, writing, and speaking and listening. Some entries include original practice prompts. For exact wording, follow the [Kansas mathematics source](https://ksde.gov/student-success/resources-by-subject-area/mathematics/mathematics-standards) or the [Kansas ELA source](https://ksde.gov/student-success/resources-by-subject-area/english-language-arts/english-language-arts-standards). Math focus labels map [KSDE’s 2018 cluster guidance](https://community.ksde.gov/math/KansasMathStandardsDocuments/GradeLevelFOCUSDocuments.aspx) to the index. The demo rubric is independently developed. Group suggestions and MTSS flags are starting points for teacher review.
 
-## Run locally
+## Data and limitations
 
-The app uses static HTML, CSS and JavaScript with no build step or package installation.
+Use fictional students and fictional notes. The published site contains a seeded roster, assessment history, and standards reference metadata. There are no accounts, analytics, or shared database. Entered data stays in local browser storage. Clearing site data or switching browsers can remove access to your workspace. Avoid concurrent editing in several tabs and export a backup before moving browsers.
+
+JSON backups include rosters, ratings, priorities, and saved group plans. Older version 1 and 2 backups remain supported. Browser preferences such as the last class and standard are device-specific. CSV is a snapshot of the selected roster and standards scope. Groups are suggestions based on the selected standard, without cross-standard optimization. The demo is designed for portfolio evaluation with fictional records.
+
+## Develop and publish
+
+Run a local server from the root of this repository.
 
 ```sh
 python3 -m http.server 8000 --directory docs
 ```
 
-Visit [http://localhost:8000](http://localhost:8000).
+Open [http://localhost:8000](http://localhost:8000). There is no build step or package installation.
 
 | File | Purpose |
 | --- | --- |
-| `docs/index.html` | App entry point and navigation shell |
-| `docs/assets/tracker.css` | Visual styles, responsive layout and print styles |
-| `docs/assets/tracker.js` | Rating workflows, reports, roster, and local storage |
-| `docs/assets/catalog.js` | Standards index and original demonstration prompts |
-| `docs/.nojekyll` | Serves the app files directly on GitHub Pages |
+| `docs/index.html` | Application entry point and workspace shell |
+| `docs/assets/classroom.js` | Home, guided assessment, editable groups, progress, reporting, and walkthrough |
+| `docs/assets/classroom.css` | Version 4 theme, dashboards, and responsive layouts |
+| `docs/assets/tracker.js` | Shared evidence and roster operations, existing advanced tools, imports, and exports |
+| `docs/assets/catalog.js` | Standards index and original practice prompts |
+| `docs/.nojekyll` | Serves the files directly via GitHub Pages |
 
-## Publish and maintain
+Create a branch for changes and test the core workflows with fictional records. Merge a reviewed pull request into `main` to deploy. GitHub Pages serves `main` from `/docs`. Check the Pages run in the **Actions** tab and open the live site when it succeeds. To roll back a release, revert the update in a new commit and verify the redeployment.
 
-After release approval, open the repository’s **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/docs**, then select **Save**. On GitHub Free the repository must be public for this setup.
-
-For a future update, create a branch from `main`, make your changes under `docs/` and run the app locally. Verify quick entry, clearing a rating, batch save, a backup export and the mobile layout with fictional data. Open a pull request and merge it into `main` when ready. Check the **Actions** tab for the Pages deployment, then open the current site from **Settings → Pages** and repeat the quick-entry check. If a release needs to be rolled back, revert the change in a new commit on `main` and verify the redeployment.
-
-This repository carries no open-source license. GitHub’s terms apply to viewing and forking public repositories. Official standards documents are provided through links to KSDE.
+This public repository carries no open-source license. GitHub’s terms apply to viewing and forking. Official standards documents are linked from KSDE.
